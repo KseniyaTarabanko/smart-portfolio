@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ксения | Дизайнер & Веб-разработчик</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                Ксения<span class="logo-accent"></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#projects" class="nav-link">Проекты</a></li>
+                <li><a href="#about" class="nav-link">Обо мне</a></li>
+                <li><a href="#contact" class="nav-link">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Ксения <span class="hero-highlight">| Дизайнер</span></h1>
+                    <p class="hero-subtitle">Студентка по специальности "Веб-дизайн". Создаю современные 3D-объекты, фирменные стили и функциональные веб-решения.</p>
+                    <p class="hero-subtitle">Каждый проект — это уникальная история, воплощенная в цифровой реальности.</p>
+                    
+                    <!-- Плашки специализации -->
+                    <div class="specialization-grid">
+                        <div class="spec-card floating">
+                            <div class="spec-icon">🏢</div>
+                            <div class="spec-title">Фирменный стиль</div>
+                            <div class="spec-desc">Брендинг и айдентика</div>
+                        </div>
+                        <div class="spec-card floating delay-1">
+                            <div class="spec-icon">🌐</div>
+                            <div class="spec-title">Веб-дизайн</div>
+                            <div class="spec-desc">Сайты и интерфейсы</div>
+                        </div>
+                        <div class="spec-card floating delay-2">
+                            <div class="spec-icon">🎮</div>
+                            <div class="spec-title">Игры</div>
+                            <div class="spec-desc">Геймдизайн и разработка</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Статистика с местом для фото -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <div class="avatar-container">
+                            <!-- Замените src на путь к вашей фотографии -->
+                            <div class="avatar-placeholder">
+                                
+                            </div>
+                            
+                            <img src="images/my.jpg" alt="Ксения" class="avatar-photo">
+                            
+                        </div>
+                        <div class="stats-info">
+                            <h2>Ксения</h2>
+                            <p>Студент • 3D Дизайнер • Веб-разработчик</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">6</span>
+                            <span class="stat-label">Проектов в портфолио</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Основных направления</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">2024</span>
+                            <span class="stat-label">Год обучения</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Довольных клиентов</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Проекты с фильтрацией -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Мои проекты</h2>
+                <p class="section-subtitle">От 3D-моделирования до веб-разработки — каждый проект уникален и тщательно проработан</p>
+            </div>
+
+            <!-- Секция фильтров -->
+            <div class="filters-section">
+                <div class="filter-group">
+                    <h3><i class="fas fa-filter"></i> Фильтр по категориям</h3>
+                    <div class="filter-tags" id="category-filter">
+                        <!-- Категории будут добавлены через JS -->
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3><i class="fas fa-tools"></i> Фильтр по технологиям</h3>
+                    <div class="filter-tags" id="tech-filter">
+                        <!-- Технологии будут добавлены через JS -->
+                    </div>
+                </div>
+
+                <div class="filter-controls">
+                    <button id="reset-filters" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Сбросить фильтры
+                    </button>
+                    <div class="save-info">
+                        <span id="save-status">Фильтры сохранены</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="auto-save" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span>Автосохранение</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сетка проектов -->
+            <div class="portfolio-info">
+                <div class="project-counter">
+                    Показано: <span id="visible-count">6</span> из <span id="total-count">6</span> проектов
+                </div>
+                <div class="active-filters">
+                    Активных фильтров: <span id="active-filters-count">0</span>
+                </div>
+            </div>
+            
+            <div class="projects-grid" id="projects-container">
+                <!-- Проекты будут управляться через JS -->
+            </div>
+            
+            <div class="no-projects" id="no-projects-message">
+                <i class="fas fa-search"></i>
+                <h3>Проекты не найдены</h3>
+                <p>Попробуйте изменить фильтры</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Ксения | Дизайн</div>
+                <p class="footer-tagline">Создаю цифровые миры и функциональные решения</p>
+                <p class="copyright">© 2024 | Умное портфолио с фильтрацией</p>
+                <div class="footer-controls">
+                    <button id="clear-storage" class="btn-link">
+                        <i class="fas fa-trash-alt"></i> Очистить сохраненные фильтры
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключаем скрипты -->
+    <script src="script.js"></script>
+    
+    <!-- JavaScript для анимаций -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 3D эффект для плашек специализации
+            const specCards = document.querySelectorAll('.spec-card');
+            
+            specCards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateY = (x - centerX) / 20;
+                    const rotateX = (centerY - y) / 20;
+                    
+                    this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+                });
+                
+                // Эффект при клике
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Плавная прокрутка для навигации
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект параллакса для фона герой-секции
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const heroBg = document.querySelector('.hero-bg');
+                
+                if (heroBg) {
+                    heroBg.style.transform = `translateY(${scrolled * 0.2}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
